@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-2-widgets-gauges",
-    "version": "3.0.1",
+    "version": "3.0.2",
     "news": {
+      "3.0.2": {
+        "en": "Radial gauge: color and size of the label on the dial and of the unit, the label takes line breaks (`\\n` or `<br>`)\nUnits, labels and minimum/maximum follow the text color of the widget instead of only the theme, which vis-2 picks per browser - on a dark dial they were unreadable in a light theme. Arc, linear gauge, thermometer, compass and rings got a unit color, arc, rings and color gauge a label color",
+        "de": "Radialmesser: Farbe und Größe des Zifferblatts und der Einheit, mit Zeilenumbrüchen (`\\n` oder <br>`)\nEinheiten, Bezeichnungen und Minimum/Maximum folgen der Widget-Textfarbe und nicht nur dem Design, also 2 Tipps pro Browser — bei dunklem Design waren sie unlesbar. Bogen, Thermometer, Kompass und Ringe haben eine Einheitsfarbe, Bogen und Farbinstrument",
+        "ru": "Радиальный калибр: цвет и размер этикетки на циферблате и устройстве, на этикетке указаны разрывы строк (`\\n` или `<br>`)\nЕдиницы измерения, метки и минимальные/максимальные значения соответствуют цвету текста виджета, а не только теме, которую выбирает каждый браузер — на темном циферблате они не читались в светлой теме. Дуга, линейный датчик, термометр, компас и кольца получили единицу измерения цвета, а дуга, кольца и цветомер — цвет этикетки",
+        "pt": "<br>Medidor radial: cor e tamanho da etiqueta no mostrador e da unidade, a etiqueta quebra de linha (`\\n` ou ``)\nUnidades, rótulos e mínimo/máximo seguem a cor do texto do widget em vez de apenas o tema, que são 2 por navegador - em um mostrador escuro, eram ilegíveis em um tema claro. Arco, medidor linear, termômetro, bússola e anéis têm uma cor unitária, arco, anéis e calibre de cor",
+        "nl": "Radiale meter: kleur en grootte van het etiket op de wijzerplaat en van het apparaat, op het etiket staan regeleinden (`\\n` of `<br>`)\nEenheden, labels en minimum/maximum volgen de tekstkleur van de widget in plaats van alleen het thema, dat tegenover 2 keuzes per browser wordt gekozen - op een donkere wijzerplaat waren ze onleesbaar in een licht thema. Boog, lineaire meter, thermometer, kompas en ringen hebben een eenheidskleur, boog, ringen en kleurmeter een labelkleur",
+        "fr": "Calibre radial : couleur et taille de l'étiquette sur le cadran et de l'unité, sauts de ligne (`\\n` ou `<br>`)\nLes unités, les libellés et le minimum/maximum suivent la couleur du texte du widget au lieu du thème, qui est de 2 choix par navigateur. Sur un cadran foncé, c'était illisible. Arc, jauge linéaire, thermomètre, boussole et anneaux ont une couleur unitaire, arc, anneaux et colorimètre une étiquette",
+        "it": "<br>Indicatore radiale: colore e misura dell'etichetta sul quadrante e sull'unità (`\\n` o ``)\nUnità, etichette e minimo/massimo seguono il colore del testo del widget anziché solo il tema, che è di 2 scelte per browser: su un quadrante scuro erano illeggibili su un tema chiaro. Arco lineare, termometro, bussola e anelli hanno un'unità di colore, arco, anelli e calibro",
+        "es": "Calibre radial: color y tamaño de la etiqueta de la esfera y de la unidad, la etiqueta toma saltos de línea (`\\ n` o <br>`)\nLas unidades, las etiquetas y el mínimo/máximo siguen el color del texto del widget y no solo el tema, es decir, 2 selecciones por navegador. En un dial oscuro, no se podían leer en un tema claro. El arco, el medidor lineal, el termómetro, la brújula y los anillos tienen una unidad de color, el arco, los anillos y el indicador de color",
+        "pl": "Wskaźnik promieniowy: kolor i rozmiar etykiety na tarczy i urządzenia, etykieta wykonuje przerwy w linii („\\ n” lub „<br>)\nJednostki, etykiety i minimum/maksimum podążają za kolorem tekstu widżetu zamiast tylko motywu, który vis-2 wybiera na przeglądarkę - na ciemnej tarczy były nieczytelne w jasnym motywie. Łuk, miernik liniowy, termometr, kompas i pierścienie otrzymały kolor jednostkowy, łuk, pierścienie i miernik koloru kolor etykiety",
+        "uk": "Радіальний манометр: колір і розмір етикетки на циферблаті та блоці, етикетка має розриви рядків (`\\ n` або `<br>`)\nОдиниці, мітки та мінімальний/максимум слідують за кольором тексту віджета замість лише теми, яку vis-2 вибирає на браузер - на темному циферблаті вони були нечитабельними у світлій темі. Дуга, лінійний датчик, термометр, компас і кільця отримали одиницю кольору, дуга, кільця і колірний вимірювач колір етикетки",
+        "zh-cn": "径向仪表：表盘上标签的颜色和大小以及单位的颜色和大小，标签采用换行符（`\\n` 或 `<br>`）\n单位、标签和最小值/最大值遵循控件的文本颜色，而不仅仅是每个浏览器 vis-2 选择的主题，在深色拨盘上，浅色主题中它们是不可读的。弧度、线性仪表、温度计、指南针和圆环采用单位颜色，弧线、环和色规采用标签颜色"
+      },
       "3.0.1": {
         "en": "Thermometer, linear, radial and tank gauge: the labels of the scale show no more digits after the comma than the value. A scale from -10 to 40 in 6 steps was labelled \"31.6667\" next to a value of \"18.9\"",
         "de": "Thermometer, Linear, Radialthermometer und Tankuhr: Auf der Waage stehen nicht mehr Ziffern als der Wert. Eine Skala von -10 bis 40 in 6 Schritten trug „31,6667“ neben „18,9“",
@@ -80,19 +93,6 @@
         "pl": "Dozwolone zdefiniowanie cyfr po przecinku dla skrajni kolorów",
         "uk": "Дозволено визначити цифри після коми для колірного манометра",
         "zh-cn": "允许在逗号后定义颜色表的位数"
-      },
-      "1.1.0": {
-        "en": "Removed withStyles package",
-        "de": "MitStyles-Paket entfernt",
-        "ru": "Удаленный пакет со Стайлз",
-        "pt": "Removido com pacote Estilos",
-        "nl": "Verwijderd metStyles pakket",
-        "fr": "Enlever avec le paquetStyles",
-        "it": "Rimosso con pacchettoStyles",
-        "es": "Retire el paquete de estilos",
-        "pl": "Usunięty z pakietem Styles",
-        "uk": "Видаліть пакет \"Стиль\"",
-        "zh-cn": "用 Styles 软件包删除"
       }
     },
     "title": "Gauges for vis-2",

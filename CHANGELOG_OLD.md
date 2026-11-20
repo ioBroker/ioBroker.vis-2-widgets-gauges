@@ -1,7 +1,9 @@
 # Older changes
+## 2.0.1 (2025-07-01)
+* (bluefox) Rewritten with TypeScript
+
 ## 1.1.1 (2024-11-25)
 * (bluefox) Allowed to define digits after comma for the color gauge
-
 
 ## 1.1.0 (2024-07-07)
 * (bluefox) Removed withStyles package

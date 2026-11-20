@@ -35,7 +35,7 @@ Every widget with all its settings and screenshots: [English](docs/en/README.md)
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.0.2 (2026-11-20)
 * (bluefox) Radial gauge: color and size of the label on the dial and of the unit, the label takes line breaks (`\n` or `<br>`)
 * (bluefox) Units, labels and minimum/maximum follow the text color of the widget instead of only the theme, which vis-2 picks per browser - on a dark dial they were unreadable in a light theme. Arc, linear gauge, thermometer, compass and rings got a unit color, arc, rings and color gauge a label color
 
@@ -59,9 +59,6 @@ Every widget with all its settings and screenshots: [English](docs/en/README.md)
 
 ### 2.0.2 (2025-08-26)
 * (bluefox) Support for older Android devices
-
-### 2.0.1 (2025-07-01)
-* (bluefox) Rewritten with TypeScript
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
