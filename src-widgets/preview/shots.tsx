@@ -631,6 +631,66 @@ function RadialScenes(): React.JSX.Element {
     );
 }
 
+/** A dark dial in the light theme: unit and label follow the text color, or get their own color and size */
+function RadialTextScenes(): React.JSX.Element {
+    const base = {
+        widgetTitle: 'Outside',
+        oid: 'demo.0.outside',
+        min: -15,
+        max: 45,
+        unit: '°C',
+        digitsAfterComma: 1,
+        majorTicks: 6,
+        dialColor: '#404040',
+        scaleColor: '#ffffff',
+        textColor: '#ffffff',
+        hubColor: '#a0a0a0',
+        levelsCount: 3,
+        color1: '#1e88e5',
+        color2: '#43a047',
+        color3: '#e53935',
+        levelThreshold1: 0,
+        levelThreshold2: 30,
+    };
+    return (
+        <Shot name="radial-text">
+            <Item
+                w={250}
+                h={280}
+                caption={'dialColor = #404040\ntextColor = scaleColor = white'}
+            >
+                <W
+                    type={RadialGauge}
+                    values={V}
+                    data={{ ...base, label: 'Temperature' }}
+                />
+            </Item>
+            <Item
+                w={250}
+                h={280}
+                caption={'label = Outside\\ntemperature\nunitColor, labelColor'}
+            >
+                <W
+                    type={RadialGauge}
+                    values={V}
+                    data={{ ...base, label: 'Outside\\ntemperature', unitColor: '#ffb300', labelColor: '#90caf9' }}
+                />
+            </Item>
+            <Item
+                w={250}
+                h={280}
+                caption={'valueSize = 0.26, labelSize = 0.14'}
+            >
+                <W
+                    type={RadialGauge}
+                    values={V}
+                    data={{ ...base, label: 'Outside', valueSize: 0.26, labelSize: 0.14 }}
+                />
+            </Item>
+        </Shot>
+    );
+}
+
 function ArcScenes(): React.JSX.Element {
     return (
         <Shot name="arc">
@@ -1362,6 +1422,7 @@ function App(): React.JSX.Element {
             <WaterScenes />
             <BatteryScenes />
             <RadialScenes />
+            <RadialTextScenes />
             <ArcScenes />
             <LinearScenes />
             <ThermometerScenes />

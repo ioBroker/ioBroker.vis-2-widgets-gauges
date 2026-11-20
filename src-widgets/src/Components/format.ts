@@ -36,6 +36,15 @@ export function num(value: unknown, fallback: number): number {
     return n === null ? fallback : n;
 }
 
+/**
+ * Lines of a text attribute. SVG text does not wrap, so a line break can be typed as `\n` (the editor has no
+ * multi-line field), `<br>` or a real line break. An empty text gives no lines.
+ */
+export function splitLines(value: unknown): string[] {
+    const text = asText(value);
+    return text.trim() ? text.split(/\s*(?:<br\s*\/?>|\\n|\r?\n)\s*/i) : [];
+}
+
 /** An attribute that is used as a flag: `true`, `'true'`, `1` */
 export function isTrue(value: unknown): boolean {
     return value === true || value === 'true' || value === 1 || value === '1';

@@ -10,7 +10,11 @@ import type VisRxWidget from '@iobroker/types-vis-2/visRxWidget';
 
 import { EASING_NAMES } from './Components/easing';
 import { asText, num, toNumber } from './Components/format';
+import { withAlpha } from './Components/colors';
 import type { GaugeTheme } from './Components/GaugeFrame';
+
+/** Opacity of a secondary text (unit, labels) relative to the text color - what the MUI themes use */
+const SECONDARY_ALPHA = 0.7;
 
 /** The main value of a gauge: a number, a text to show instead, or nothing yet */
 export interface GaugeValue {
@@ -100,12 +104,31 @@ export default class Generic<
         return {
             dark,
             text: styleColor || theme?.palette?.text?.primary || (dark ? '#ffffff' : 'rgba(0, 0, 0, 0.87)'),
-            secondary: theme?.palette?.text?.secondary || (dark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.6)'),
+            secondary: styleColor
+                ? withAlpha(styleColor, SECONDARY_ALPHA)
+                : theme?.palette?.text?.secondary || (dark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.6)'),
             track: dark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.09)',
             paper: theme?.palette?.background?.paper || (dark ? '#1e1e1e' : '#ffffff'),
             primary: theme?.palette?.primary?.main || '#1976d2',
             fontFamily: theme?.typography?.fontFamily || 'Roboto, Helvetica, Arial, sans-serif',
         };
+    }
+
+    /**
+     * Color of a secondary text (unit, label, min/max): the color set for it, else the color set for the text it
+     * belongs to (`textColor`, or a scale color) a little paler, else the secondary text color of the theme.
+     *
+     * The theme alone is not enough: vis-2 picks light or dark per browser, so a unit on a dial with a set color
+     * could be readable in one browser and not in the other.
+     */
+    getSecondaryColor(color: unknown, textColor?: unknown, theme?: GaugeTheme): string {
+        if (color && typeof color === 'string') {
+            return color;
+        }
+        if (textColor && typeof textColor === 'string') {
+            return withAlpha(textColor, SECONDARY_ALPHA);
+        }
+        return (theme || this.getGaugeTheme()).secondary;
     }
 
     /** Minimum and maximum of the scale; an empty field falls back to the defaults */
@@ -186,6 +209,28 @@ export default class Generic<
                       }
                   }
                 : undefined,
+        };
+    }
+
+    /** `unitColor` - see `getSecondaryColor()` */
+    static unitColorField(hidden?: string): Field {
+        return {
+            name: 'unitColor',
+            type: 'color',
+            label: 'unit_color',
+            tooltip: 'secondary_color_tooltip',
+            ...(hidden ? { hidden } : {}),
+        };
+    }
+
+    /** `labelColor` - see `getSecondaryColor()` */
+    static labelColorField(tooltip = 'secondary_color_tooltip', hidden?: string): Field {
+        return {
+            name: 'labelColor',
+            type: 'color',
+            label: 'label_color',
+            tooltip,
+            ...(hidden ? { hidden } : {}),
         };
     }
 

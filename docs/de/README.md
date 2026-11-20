@@ -69,6 +69,11 @@ alle Attributnamen sind gleich geblieben, bestehende Projekte behalten ihre Eins
 Die Textfarbe aus dem Stil eines Widgets (`color`) wird für den Wert verwendet, wenn das Widget keine eigene Textfarbe
 hat.
 
+Einheiten, Beschriftungen sowie Minimum und Maximum sind etwas blasser als der Wert: Sie nehmen die Textfarbe des
+Widgets, wenn eine gesetzt ist (`textColor` oder `color` aus dem Stil), sonst die Farbe für Nebentexte des
+vis-2-Designs. Die meisten Widgets haben dafür außerdem eine eigene *Farbe der Einheit* (`unitColor`) und *Farbe der
+Beschriftung* (`labelColor`).
+
 ### Farben und Stufen
 
 Die meisten Anzeigen färben ihre Skala oder ihren Wert nach **Stufen**. Alle Widgets beschreiben die Stufen gleich:
@@ -108,6 +113,9 @@ Die neuen Widgets bewegen sich weich zum neuen Wert:
 Im dunklen Design von vis-2 folgen alle nicht gesetzten Farben dem Design: Text, Skalen, die leere Spur eines Bogens,
 das Zifferblatt von Rundinstrument und Kompass. Gesetzte Farben bleiben, wie sie sind.
 
+Das Design kann von Browser zu Browser verschieden sein. Wer die Farbe eines Zifferblatts oder des Hintergrunds setzt,
+sollte auch die Textfarbe setzen - Einheit und Beschriftungen folgen ihr und bleiben so in jedem Design lesbar.
+
 ![Dunkles Design](../img/dark-theme.png)
 
 ## Farbskala - `tplGauge2Color`
@@ -131,6 +139,7 @@ Ein Halbkreis aus farbigen Segmenten mit Nadel.
 | Wert ausblenden | `hideText` | aus | |
 | Textfarbe | `textColor` | Textfarbe | Farbe des Werts. |
 | Minimum und Maximum zeigen | `showMinMax` | an *(neues Widget)* | Minimum und Maximum an den Enden des Bogens. |
+| Farbe der Beschriftung | `labelColor` | Textfarbe, blasser | Minimum und Maximum. |
 | Animieren | `animate` | an *(neues Widget)* | Die Nadel schwingt zum neuen Wert. |
 | Animationsverzögerung | `animDelay` | 500 | Wartezeit in ms, bevor sich die Nadel bewegt. |
 | Animationsdauer | `animateDuration` | 3000 | Dauer in ms. |
@@ -248,7 +257,9 @@ Temperatur.
 | Zwischenteilungen | `minorTicks` | 5 | Kleine Schritte innerhalb einer Hauptteilung. |
 | Beschriftung zeigen | `showLabels` | an | Zahlen an den Hauptstrichen. |
 | Farbe der Skala | `scaleColor` | Textfarbe | Striche und Zahlen. |
-| Beschriftung auf dem Zifferblatt | `label` | | Kurzer Text in der oberen Hälfte, z. B. `Leistung`. |
+| Beschriftung auf dem Zifferblatt | `label` | | Kurzer Text in der oberen Hälfte, z. B. `Leistung`. `\n` oder `<br>` beginnt eine neue Zeile. |
+| Farbe der Beschriftung | `labelColor` | Textfarbe, blasser | Ohne Textfarbe: die Farbe der Skala, blasser. |
+| Größe der Beschriftung | `labelSize` | 0,1 | Schriftgröße als Anteil am Radius; lange Texte werden kleiner, damit sie passen. |
 | Farbe des Zifferblatts | `dialColor` | weiß / dunkel | Ohne Rand hat das Zifferblatt keinen Hintergrund, außer eine Farbe ist gesetzt. |
 | Rand | `bezel` | Metall | `none`, `thin` (eine Linie in *Randfarbe*) oder `metal`. Ohne Rand wird nur die Skala ins Widget eingepasst, ein Halbkreis füllt es also aus. |
 | Nadel | `needleType` | Pfeil | `arrow`, `line` oder `triangle`. |
@@ -256,9 +267,15 @@ Temperatur.
 | Farbe der Nabe | `hubColor` | dunkelgrau | |
 | Wert zeigen | `showValue` | an | Wert und Einheit im unteren Teil des Zifferblatts. |
 | Textfarbe | `textColor` | Textfarbe | |
+| Farbe der Einheit | `unitColor` | Textfarbe, blasser | |
+| Größe des Werts | `valueSize` | 0,17 | Schriftgröße als Anteil am Radius; lange Texte werden kleiner, damit sie passen. |
 | Anzahl der Stufen | `levelsCount` | 3 | Farbbänder entlang der Skala, siehe [Farben und Stufen](#farben-und-stufen). 0 zeichnet keine. |
 | Breite des Farbbands | `bandWidth` | 0,06 | Als Anteil am Radius. |
 | Animation | `animate`, `animateDuration`, `animationEasing` | an, 1000, `backOut` | Die Nadel schießt etwas über, wie bei einem echten Instrument. |
+
+Ein dunkles Zifferblatt: Einheit und Beschriftung folgen der Textfarbe oder bekommen eine eigene Farbe und Größe.
+
+![Rundinstrument: Einheit und Beschriftung](../img/radial-text.png)
 
 ## Bogenanzeige - `tplGauge2Arc`
 
@@ -282,9 +299,11 @@ einen Sollwert zeigen.
 | Anzahl der Stufen | `levelsCount` | 3 | |
 | Wert zeigen | `showValue` | an | |
 | Textfarbe | `textColor` | Textfarbe | |
+| Farbe der Einheit | `unitColor` | Textfarbe, blasser | |
 | Größe des Werts | `valueSize` | 0,36 | Schriftgröße als Anteil am Radius; lange Texte werden kleiner, damit sie passen. |
 | Text unter dem Wert | `subText` | | z. B. `Bad`. |
 | Minimum und Maximum zeigen | `showMinMax` | an | Unter den Enden des Bogens. |
+| Farbe der Beschriftung | `labelColor` | Textfarbe, blasser | Text unter dem Wert, Minimum und Maximum. |
 | Objekt-ID Sollwert | `targetOid` | | Optional: eine Markierung bei diesem Wert. |
 | Farbe der Markierung | `targetColor` | Textfarbe | |
 | Animation | `animate`, `animateDuration`, `animationEasing` | an, 800, `cubicOut` | |
@@ -311,6 +330,7 @@ Ein waagerechter oder senkrechter Balken mit Skala.
 | Anzahl der Stufen | `levelsCount` | 3 | |
 | Wert zeigen | `showValue` | an | Über dem Balken, rechts. |
 | Textfarbe | `textColor` | Textfarbe | Auch die Farbe des Zeigers. |
+| Farbe der Einheit | `unitColor` | Textfarbe, blasser | |
 | Objekt-ID Sollwert | `targetOid` | | Optional: ein Strich quer über den Balken bei diesem Wert. |
 | Farbe der Markierung | `targetColor` | Textfarbe | |
 | Animation | `animate`, `animateDuration`, `animationEasing` | an, 800, `cubicOut` | |
@@ -333,6 +353,7 @@ Ein Glasthermometer mit Skala.
 | Einfärbung | `colorMode` | Eine Farbe | Mit *Farbe der Stufe* oder *Verlauf* ändert die Säule ihre Farbe mit der Temperatur (Standardstufen: blau bis rot). |
 | Farbe | `valueColor` | rot | |
 | Wert zeigen / Textfarbe | `showValue` / `textColor` | an / Textfarbe | Der Wert über dem Thermometer. |
+| Farbe der Einheit | `unitColor` | Textfarbe, blasser | |
 | Animation | `animate`, `animateDuration`, `animationEasing` | an, 1000, `cubicInOut` | |
 
 ## Kompass - `tplGauge2Compass`
@@ -355,13 +376,14 @@ einer Geschwindigkeit in der Mitte.
 | Nadelfarbe | `needleColor` | rot | |
 | Farbe von Norden | `northColor` | rot | |
 | Farbe des Zifferblatts | `dialColor` | weiß / dunkel | |
-| Farbe der Skala | `scaleColor` | Textfarbe | |
+| Farbe der Skala | `scaleColor` | Textfarbe | Die Gradzahlen etwas blasser. |
 | NO, SO, SW, NW zeigen | `showIntercardinal` | an | |
 | Gradzahlen zeigen | `showDegrees` | an | 30, 60, 120, ... |
 | Rand | `bezel` | Dünne Linie | `none`, `thin` oder `metal`. |
 | Wert zeigen | `showValue` | an | |
 | Anzeige | `valueFormat` | Richtung und Grad | `both` (`SW 225°`), `direction` (`SW`) oder `degrees` (`225°`). Mit Geschwindigkeit ist das die Zeile darunter. |
 | Textfarbe | `textColor` | Textfarbe | |
+| Farbe der Einheit | `unitColor` | Textfarbe, blasser | Einheit der Geschwindigkeit. |
 | Animation | `animate`, `animateDuration`, `animationEasing` | an, 1000, `cubicInOut` | Immer auf dem kurzen Weg: von 350° nach 10° über Norden. |
 
 Die Namen der Richtungen folgen der Sprache von vis-2 (auf Deutsch N, NO, O, SO, S, SW, W, NW).
@@ -405,6 +427,8 @@ Bis zu fünf Werte als konzentrische Ringe - z. B. PV-Leistung, Hausverbrauch un
 | Legende | `legend` | Im freien Viertel | `gap`: rechtsbündig vor dem Anfang jedes Rings - braucht Ringe, die oben beginnen, und einen Winkel bis 300°, sonst steht die Legende neben den Ringen. `side`: neben den Ringen, in einem schmalen Widget darunter. `none`. |
 | Text in der Mitte | `centerText` | | |
 | Textfarbe | `textColor` | Textfarbe | |
+| Farbe der Beschriftung | `labelColor` | Textfarbe, blasser | Beschriftung der Ringe. |
+| Farbe der Einheit | `unitColor` | Textfarbe, blasser | |
 
 Jeder Ring (Gruppe *Ring 1*, *Ring 2*, ...):
 

@@ -28,6 +28,7 @@ interface ColorGaugeRxData {
     needleScale?: number;
     textColor?: string;
     showMinMax?: boolean;
+    labelColor?: string;
     animate?: boolean;
     animDelay?: number;
     animateDuration?: number;
@@ -58,6 +59,8 @@ interface DrawingProps {
     needleScale: number;
     hideText: boolean;
     textColor: string;
+    /** Minimum and maximum */
+    labelColor: string;
     minText: string | null;
     maxText: string | null;
     theme: GaugeTheme;
@@ -152,7 +155,7 @@ function ColorGaugeDrawing(props: DrawingProps & { width: number; height: number
             {props.minText !== null ? (
                 <g
                     fontSize={labelSize}
-                    fill={props.theme.secondary}
+                    fill={props.labelColor}
                     textAnchor="middle"
                 >
                     <text
@@ -257,6 +260,7 @@ export default class ColorGauge extends Generic<ColorGaugeRxData> {
                         { name: 'hideText', type: 'checkbox', label: 'hide_value' },
                         { name: 'textColor', type: 'color', label: 'text_color', hidden: '!!data.hideText' },
                         { name: 'showMinMax', type: 'checkbox', label: 'show_min_max', default: true },
+                        Generic.labelColorField(undefined, '!data.showMinMax'),
                     ],
                 },
                 {
@@ -357,6 +361,7 @@ export default class ColorGauge extends Generic<ColorGaugeRxData> {
             needleScale: num(data.needleScale, 0) || 0.55,
             hideText: isTrue(data.hideText),
             textColor: data.textColor || theme.text,
+            labelColor: this.getSecondaryColor(data.labelColor, data.textColor, theme),
             minText: showMinMax ? formatNumber(min, null, this.isFloatComma()) : null,
             maxText: showMinMax ? formatNumber(max, null, this.isFloatComma()) : null,
             theme,

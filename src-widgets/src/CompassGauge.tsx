@@ -17,6 +17,7 @@ interface CompassGaugeRxData {
     showValue?: boolean;
     valueFormat?: 'both' | 'direction' | 'degrees';
     textColor?: string;
+    unitColor?: string;
     speedOid?: string;
     speedUnit?: string;
     speedDigits?: number;
@@ -68,6 +69,11 @@ interface DrawingProps {
     showValue: boolean;
     valueFormat: 'both' | 'direction' | 'degrees';
     textColor: string;
+    unitColor: string;
+    /** The line below the speed */
+    subColor: string;
+    /** 30, 60, 120, ... */
+    degreeColor: string;
     rotateDial: boolean;
     needleType: 'arrow' | 'compass' | 'wind';
     needleColor: string;
@@ -224,7 +230,7 @@ function CompassDrawing(props: DrawingProps & { width: number; height: number })
                     textAnchor="middle"
                     dominantBaseline="central"
                     fontSize={degreeSize}
-                    fill={props.theme.secondary}
+                    fill={props.degreeColor}
                     transform={props.rotateDial ? `rotate(${a} ${p.x} ${p.y})` : undefined}
                 >
                     {a}
@@ -350,7 +356,7 @@ function CompassDrawing(props: DrawingProps & { width: number; height: number })
                         {props.speedText !== null && props.speedUnit ? (
                             <tspan
                                 fontSize={mainSize * 0.55}
-                                fill={props.theme.secondary}
+                                fill={props.unitColor}
                                 dx={mainSize * 0.1}
                             >
                                 {props.speedUnit}
@@ -364,7 +370,7 @@ function CompassDrawing(props: DrawingProps & { width: number; height: number })
                             textAnchor="middle"
                             dominantBaseline="central"
                             fontSize={subSize}
-                            fill={props.theme.secondary}
+                            fill={props.subColor}
                         >
                             {subText}
                         </text>
@@ -499,6 +505,7 @@ export default class CompassGauge extends Generic<CompassGaugeRxData> {
                             hidden: '!data.showValue',
                         },
                         { name: 'textColor', type: 'color', label: 'text_color', hidden: '!data.showValue' },
+                        Generic.unitColorField('!data.showValue || !data.speedOid'),
                     ],
                 },
                 Generic.animationGroup({ duration: 1000, easing: 'cubicInOut' }),
@@ -541,6 +548,9 @@ export default class CompassGauge extends Generic<CompassGaugeRxData> {
             showValue: data.showValue === undefined || isTrue(data.showValue),
             valueFormat: data.valueFormat || 'both',
             textColor: data.textColor || theme.text,
+            unitColor: this.getSecondaryColor(data.unitColor, data.textColor, theme),
+            subColor: this.getSecondaryColor(null, data.textColor, theme),
+            degreeColor: this.getSecondaryColor(null, data.scaleColor, theme),
             rotateDial: isTrue(data.rotateDial),
             needleType: data.needleType || 'arrow',
             needleColor: data.needleColor || '#d32f2f',

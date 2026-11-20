@@ -3,7 +3,7 @@ import React from 'react';
 import type { RxRenderWidgetProps, RxWidgetInfo } from '@iobroker/types-vis-2';
 
 import Generic from './Generic';
-import GaugeFrame, { fitFontSize, type GaugeTheme } from './Components/GaugeFrame';
+import GaugeFrame, { fitFontSize } from './Components/GaugeFrame';
 import {
     arcBounds,
     arcPath,
@@ -15,7 +15,7 @@ import {
     uniqueId,
 } from './Components/geometry';
 import { useAnimatedValue } from './Components/hooks';
-import { formatNumber, isTrue, num } from './Components/format';
+import { formatNumber, isTrue, num, splitLines } from './Components/format';
 import { getLevels, type Level } from './Components/levels';
 import { shade } from './Components/colors';
 
@@ -34,6 +34,8 @@ interface RadialGaugeRxData {
     showLabels?: boolean;
     scaleColor?: string;
     label?: string;
+    labelColor?: string;
+    labelSize?: number;
     dialColor?: string;
     bezel?: 'none' | 'thin' | 'metal';
     bezelColor?: string;
@@ -42,6 +44,8 @@ interface RadialGaugeRxData {
     hubColor?: string;
     showValue?: boolean;
     textColor?: string;
+    unitColor?: string;
+    valueSize?: number;
     levelsCount?: number;
     bandWidth?: number;
     animate?: boolean;
@@ -57,7 +61,10 @@ interface DrawingProps {
     max: number;
     valueText: string;
     unit: string;
-    label: string;
+    /** Lines of the label on the dial */
+    label: string[];
+    labelColor: string;
+    labelSize: number;
     sweep: number;
     rotate: number;
     majorTicks: number;
@@ -73,9 +80,10 @@ interface DrawingProps {
     hubColor: string;
     showValue: boolean;
     textColor: string;
+    unitColor: string;
+    valueSize: number;
     levels: Level[];
     bandWidth: number;
-    theme: GaugeTheme;
     animate: boolean;
     duration: number;
     easing: string;
@@ -146,7 +154,7 @@ function RadialDrawing(props: DrawingProps & { width: number; height: number }):
     if (props.bezel === 'none') {
         // Without a bezel there is no round dial to show: only the scale and the value are fitted into the widget
         const b = arcBounds(start, start + props.sweep);
-        const bottom = Math.max(b.y1, props.showValue ? valueOffset + 0.12 : 0.1);
+        const bottom = Math.max(b.y1, props.showValue ? valueOffset + Math.max(0.12, props.valueSize * 0.7) : 0.1);
         const top = Math.min(b.y0, -0.1);
         const r = Math.max(1, Math.min((props.width - 4) / (b.x1 - b.x0), (props.height - 4) / (bottom - top)));
         outer = r;
@@ -234,7 +242,9 @@ function RadialDrawing(props: DrawingProps & { width: number; height: number }):
 
     const needleLength = scaleRadius - face * 0.03;
     const hub = face * 0.075;
-    const valueSize = fitFontSize(`${props.valueText}${props.unit}`, face * 0.17, face * 0.95);
+    const valueSize = fitFontSize(`${props.valueText}${props.unit}`, face * props.valueSize, face * 0.95);
+    const labelFont = Math.min(...props.label.map(line => fitFontSize(line, face * props.labelSize, face * 0.8)));
+    const labelLineHeight = labelFont * 1.15;
 
     const valueY = cy + face * valueOffset;
 
@@ -337,16 +347,22 @@ function RadialDrawing(props: DrawingProps & { width: number; height: number }):
                 {labels}
             </g>
 
-            {props.label ? (
+            {props.label.length ? (
                 <text
-                    x={cx}
-                    y={cy - face * 0.34}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fontSize={fitFontSize(props.label, face * 0.1, face * 0.8)}
-                    fill={props.theme.secondary}
+                    fontSize={labelFont}
+                    fill={props.labelColor}
                 >
-                    {props.label}
+                    {props.label.map((line, i) => (
+                        <tspan
+                            key={i}
+                            x={cx}
+                            y={cy - face * 0.34 + (i - (props.label.length - 1) / 2) * labelLineHeight}
+                        >
+                            {line}
+                        </tspan>
+                    ))}
                 </text>
             ) : null}
 
@@ -364,7 +380,7 @@ function RadialDrawing(props: DrawingProps & { width: number; height: number }):
                     {props.unit ? (
                         <tspan
                             fontSize={valueSize * 0.6}
-                            fill={props.theme.secondary}
+                            fill={props.unitColor}
                             dx={valueSize * 0.12}
                         >
                             {props.unit}
@@ -452,6 +468,18 @@ export default class RadialGauge extends Generic<RadialGaugeRxData> {
                         { name: 'showLabels', type: 'checkbox', label: 'show_labels', default: true },
                         { name: 'scaleColor', type: 'color', label: 'scale_color' },
                         { name: 'label', label: 'dial_label', tooltip: 'dial_label_tooltip' },
+                        Generic.labelColorField(undefined, '!data.label'),
+                        {
+                            name: 'labelSize',
+                            type: 'slider',
+                            label: 'label_size',
+                            tooltip: 'label_size_tooltip',
+                            min: 0.04,
+                            max: 0.3,
+                            step: 0.01,
+                            default: 0.1,
+                            hidden: '!data.label',
+                        },
                     ],
                 },
                 {
@@ -492,6 +520,18 @@ export default class RadialGauge extends Generic<RadialGaugeRxData> {
                         { name: 'hubColor', type: 'color', label: 'hub_color' },
                         { name: 'showValue', type: 'checkbox', label: 'show_value', default: true },
                         { name: 'textColor', type: 'color', label: 'text_color', hidden: '!data.showValue' },
+                        Generic.unitColorField('!data.showValue'),
+                        {
+                            name: 'valueSize',
+                            type: 'slider',
+                            label: 'value_size',
+                            tooltip: 'value_size_tooltip',
+                            min: 0.05,
+                            max: 0.5,
+                            step: 0.01,
+                            default: 0.17,
+                            hidden: '!data.showValue',
+                        },
                     ],
                 },
                 {
@@ -564,7 +604,9 @@ export default class RadialGauge extends Generic<RadialGaugeRxData> {
             max,
             valueText,
             unit: text === null ? data.unit || '' : '',
-            label: data.label || '',
+            label: splitLines(data.label),
+            labelColor: this.getSecondaryColor(data.labelColor, data.textColor || data.scaleColor, theme),
+            labelSize: num(data.labelSize, 0.1),
             sweep: clamp(num(data.angle, 270), 10, 360),
             rotate: num(data.rotate, 0),
             majorTicks,
@@ -581,9 +623,10 @@ export default class RadialGauge extends Generic<RadialGaugeRxData> {
             hubColor: data.hubColor || (theme.dark ? '#9e9e9e' : '#424242'),
             showValue: data.showValue === undefined || isTrue(data.showValue),
             textColor: data.textColor || theme.text,
+            unitColor: this.getSecondaryColor(data.unitColor, data.textColor, theme),
+            valueSize: num(data.valueSize, 0.17),
             levels: getLevels(data, min, max),
             bandWidth: num(data.bandWidth, 0.06),
-            theme,
             animate: isTrue(data.animate),
             duration: num(data.animateDuration, 1000),
             easing: data.animationEasing || 'backOut',

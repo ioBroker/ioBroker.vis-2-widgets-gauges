@@ -32,6 +32,8 @@ interface ArcGaugeRxData {
     levelsCount?: number;
     showValue?: boolean;
     textColor?: string;
+    unitColor?: string;
+    labelColor?: string;
     valueSize?: number;
     subText?: string;
     showMinMax?: boolean;
@@ -67,6 +69,9 @@ interface DrawingProps {
     levels: Level[];
     showValue: boolean;
     textColor: string;
+    unitColor: string;
+    /** Text below the value, minimum and maximum */
+    labelColor: string;
     valueSize: number;
     targetColor: string;
     theme: GaugeTheme;
@@ -285,7 +290,7 @@ function ArcDrawing(props: DrawingProps & { width: number; height: number }): Re
                     {props.unit ? (
                         <tspan
                             fontSize={valueFont * 0.5}
-                            fill={props.theme.secondary}
+                            fill={props.unitColor}
                             dx={valueFont * 0.08}
                         >
                             {props.unit}
@@ -300,7 +305,7 @@ function ArcDrawing(props: DrawingProps & { width: number; height: number }): Re
                     textAnchor="middle"
                     dominantBaseline="central"
                     fontSize={subFont}
-                    fill={props.theme.secondary}
+                    fill={props.labelColor}
                 >
                     {props.subText}
                 </text>
@@ -308,7 +313,7 @@ function ArcDrawing(props: DrawingProps & { width: number; height: number }): Re
             {props.minText !== null && props.sweep < 359 ? (
                 <g
                     fontSize={labelFont}
-                    fill={props.theme.secondary}
+                    fill={props.labelColor}
                 >
                     {endLabel(start, props.minText, 'min')}
                     {endLabel(end, props.maxText || '', 'max')}
@@ -399,6 +404,7 @@ export default class ArcGauge extends Generic<ArcGaugeRxData> {
                     fields: [
                         { name: 'showValue', type: 'checkbox', label: 'show_value', default: true },
                         { name: 'textColor', type: 'color', label: 'text_color', hidden: '!data.showValue' },
+                        Generic.unitColorField('!data.showValue'),
                         {
                             name: 'valueSize',
                             type: 'slider',
@@ -412,6 +418,7 @@ export default class ArcGauge extends Generic<ArcGaugeRxData> {
                         },
                         { name: 'subText', label: 'sub_text', tooltip: 'sub_text_tooltip' },
                         { name: 'showMinMax', type: 'checkbox', label: 'show_min_max', default: true },
+                        Generic.labelColorField(),
                     ],
                 },
                 {
@@ -481,6 +488,8 @@ export default class ArcGauge extends Generic<ArcGaugeRxData> {
             levels: getLevels(data, min, max),
             showValue: data.showValue === undefined || isTrue(data.showValue),
             textColor: data.textColor || theme.text,
+            unitColor: this.getSecondaryColor(data.unitColor, data.textColor, theme),
+            labelColor: this.getSecondaryColor(data.labelColor, data.textColor, theme),
             valueSize: num(data.valueSize, 0.36),
             targetColor: data.targetColor || theme.text,
             theme,

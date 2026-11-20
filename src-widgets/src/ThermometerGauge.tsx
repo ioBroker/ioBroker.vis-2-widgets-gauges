@@ -30,6 +30,7 @@ interface ThermometerGaugeRxData {
     minorTicks?: number;
     showValue?: boolean;
     textColor?: string;
+    unitColor?: string;
     animate?: boolean;
     animateDuration?: number;
     animationEasing?: string;
@@ -54,6 +55,7 @@ interface DrawingProps {
     formatLabel: (v: number) => string;
     showValue: boolean;
     textColor: string;
+    unitColor: string;
     theme: GaugeTheme;
     animate: boolean;
     duration: number;
@@ -243,7 +245,7 @@ function ThermometerDrawing(props: DrawingProps & { width: number; height: numbe
                     {props.unit ? (
                         <tspan
                             fontSize={valueFit * 0.6}
-                            fill={props.theme.secondary}
+                            fill={props.unitColor}
                             dx={valueFit * 0.08}
                         >
                             {props.unit}
@@ -310,6 +312,7 @@ export default class ThermometerGauge extends Generic<ThermometerGaugeRxData> {
                     fields: [
                         { name: 'showValue', type: 'checkbox', label: 'show_value', default: true },
                         { name: 'textColor', type: 'color', label: 'text_color', hidden: '!data.showValue' },
+                        Generic.unitColorField('!data.showValue'),
                     ],
                 },
                 Generic.animationGroup({ duration: 1000, easing: 'cubicInOut' }),
@@ -366,6 +369,7 @@ export default class ThermometerGauge extends Generic<ThermometerGaugeRxData> {
             formatLabel: v => formatNumber(v, labelDigits, isFloatComma),
             showValue: data.showValue === undefined || isTrue(data.showValue),
             textColor: data.textColor || theme.text,
+            unitColor: this.getSecondaryColor(data.unitColor, data.textColor, theme),
             theme,
             animate: isTrue(data.animate),
             duration: num(data.animateDuration, 1000),

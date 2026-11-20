@@ -22,6 +22,8 @@ interface RingsGaugeRxData {
     legend?: 'gap' | 'side' | 'none';
     centerText?: string;
     textColor?: string;
+    unitColor?: string;
+    labelColor?: string;
     animate?: boolean;
     animateDuration?: number;
     animationEasing?: string;
@@ -56,6 +58,8 @@ interface DrawingProps {
     legend: 'gap' | 'side' | 'none';
     centerText: string;
     textColor: string;
+    unitColor: string;
+    labelColor: string;
     theme: GaugeTheme;
     animate: boolean;
     duration: number;
@@ -174,14 +178,14 @@ function RingsDrawing(props: DrawingProps & { width: number; height: number }): 
                     fontSize={fitFontSize(text, size, outer * 0.95)}
                     fill={props.textColor}
                 >
-                    {ring.label ? <tspan fill={props.theme.secondary}>{ring.label} </tspan> : null}
+                    {ring.label ? <tspan fill={props.labelColor}>{ring.label} </tspan> : null}
                     <tspan
                         fontWeight={600}
                         fill={ring.color}
                     >
                         {ring.valueText}
                     </tspan>
-                    {ring.unit ? <tspan fill={props.theme.secondary}> {ring.unit}</tspan> : null}
+                    {ring.unit ? <tspan fill={props.unitColor}> {ring.unit}</tspan> : null}
                 </text>,
             );
         });
@@ -207,7 +211,7 @@ function RingsDrawing(props: DrawingProps & { width: number; height: number }): 
                         y={y}
                         dominantBaseline="central"
                         fontSize={size}
-                        fill={props.theme.secondary}
+                        fill={props.labelColor}
                     >
                         {ring.label ? `${ring.label} ` : ''}
                         <tspan
@@ -216,7 +220,7 @@ function RingsDrawing(props: DrawingProps & { width: number; height: number }): 
                         >
                             {ring.valueText}
                         </tspan>
-                        {ring.unit ? ` ${ring.unit}` : ''}
+                        {ring.unit ? <tspan fill={props.unitColor}> {ring.unit}</tspan> : null}
                     </text>
                 </g>,
             );
@@ -345,6 +349,8 @@ export default class RingsGauge extends Generic<RingsGaugeRxData> {
                         },
                         { name: 'centerText', label: 'center_text' },
                         { name: 'textColor', type: 'color', label: 'text_color' },
+                        Generic.labelColorField(),
+                        Generic.unitColorField(),
                     ],
                 },
                 {
@@ -433,6 +439,8 @@ export default class RingsGauge extends Generic<RingsGaugeRxData> {
             legend: data.legend || 'gap',
             centerText: data.centerText || '',
             textColor: data.textColor || theme.text,
+            unitColor: this.getSecondaryColor(data.unitColor, data.textColor, theme),
+            labelColor: this.getSecondaryColor(data.labelColor, data.textColor, theme),
             theme,
             animate: isTrue(data.animate),
             duration: num(data.animateDuration, 1000),

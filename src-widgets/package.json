@@ -4,20 +4,20 @@
     "version": "3.0.1",
     "type": "module",
     "dependencies": {
-        "@iobroker/types-vis-2": "~2.20.2",
-        "@module-federation/vite": "^1.23.5",
-        "@vitejs/plugin-react": "^6.1.2"
+        "@iobroker/types-vis-2": "~2.20.11",
+        "@module-federation/vite": "^1.24.1",
+        "@vitejs/plugin-react": "^6.3.0"
     },
     "devDependencies": {
         "@iobroker/types": "^7.2.5",
-        "@types/node": "^26.6.5",
+        "@types/node": "^26.6.6",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "rollup": "^4.64.9",
-        "typescript": "^6.0.3",
-        "vite": "^8.3.4",
+        "rollup": "^4.68.7",
+        "typescript": "~6.0.3",
+        "vite": "^8.3.8",
         "vite-plugin-top-level-await": "^1.6.0"
     },
     "scripts": {

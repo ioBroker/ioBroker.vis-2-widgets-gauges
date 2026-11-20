@@ -34,6 +34,7 @@ interface LinearGaugeRxData {
     levelsCount?: number;
     showValue?: boolean;
     textColor?: string;
+    unitColor?: string;
     targetOid?: string;
     targetColor?: string;
     animate?: boolean;
@@ -66,6 +67,7 @@ interface DrawingProps {
     levels: Level[];
     showValue: boolean;
     textColor: string;
+    unitColor: string;
     targetColor: string;
     theme: GaugeTheme;
     animate: boolean;
@@ -358,7 +360,7 @@ function LinearDrawing(props: DrawingProps & { width: number; height: number }):
                     {props.unit ? (
                         <tspan
                             fontSize={valueFontFit * 0.65}
-                            fill={props.theme.secondary}
+                            fill={props.unitColor}
                             dx={valueFontFit * 0.15}
                         >
                             {props.unit}
@@ -467,6 +469,7 @@ export default class LinearGauge extends Generic<LinearGaugeRxData> {
                     fields: [
                         { name: 'showValue', type: 'checkbox', label: 'show_value', default: true },
                         { name: 'textColor', type: 'color', label: 'text_color' },
+                        Generic.unitColorField('!data.showValue'),
                     ],
                 },
                 {
@@ -537,6 +540,7 @@ export default class LinearGauge extends Generic<LinearGaugeRxData> {
             levels: getLevels(data, min, max),
             showValue: data.showValue === undefined || isTrue(data.showValue),
             textColor: data.textColor || theme.text,
+            unitColor: this.getSecondaryColor(data.unitColor, data.textColor, theme),
             targetColor: data.targetColor || theme.text,
             theme,
             animate: isTrue(data.animate),
