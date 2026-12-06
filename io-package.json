@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-2-widgets-gauges",
-    "version": "3.0.2",
+    "version": "3.0.3",
     "news": {
+      "3.0.3": {
+        "en": "Fixed the build of the widgets (esbuild was missing) - version 3.0.2 was not published because of it, this version contains its changes",
+        "de": "Build der Widgets behoben (Esbuild fehlte) — Version 3.0.2 wurde deswegen nicht veröffentlicht, sie enthält Änderungen",
+        "ru": "Исправлена сборка виджетов (esbuild отсутствовала) — из-за этого версия 3.0.2 не была опубликована, в этой версии есть свои изменения",
+        "pt": "Corrigida a compilação dos widgets (faltava o esbuild) - a versão 3.0.2 não foi publicada, mas contém mudanças",
+        "nl": "De build van de widgets is opgelost (esbuild ontbrak) - daarom is versie 3.0.2 niet gepubliceerd, deze versie bevat de wijzigingen",
+        "fr": "Correction de la version des widgets (esbuild manquait). La version 3.0.2 n'a pas été publiée à cause de cela, elle contient ses modifications",
+        "it": "Risolto il problema con la build dei widget (mancava esbuild). La versione 3.0.2 non è stata pubblicata",
+        "es": "Se corrigió la creación de los widgets (faltaba esbuild): la versión 3.0.2 no se publicó por eso, esta versión contiene sus cambios",
+        "pl": "Naprawiono kompilację widżetów (brakowało esbuild) - wersja 3.0.2 nie została opublikowana z tego powodu, ta wersja zawiera zmiany",
+        "uk": "Виправлено збірку віджетів (esbuild відсутній) - версія 3.0.2 не була опублікована через це, ця версія містить свої зміни",
+        "zh-cn": "修复了小部件的构建（缺少 esbuild）-3.0.2 版因此未发布，此版本包含其更改"
+      },
       "3.0.2": {
         "en": "Radial gauge: color and size of the label on the dial and of the unit, the label takes line breaks (`\\n` or `<br>`)\nUnits, labels and minimum/maximum follow the text color of the widget instead of only the theme, which vis-2 picks per browser - on a dark dial they were unreadable in a light theme. Arc, linear gauge, thermometer, compass and rings got a unit color, arc, rings and color gauge a label color",
         "de": "Radialmesser: Farbe und Größe des Zifferblatts und der Einheit, mit Zeilenumbrüchen (`\\n` oder <br>`)\nEinheiten, Bezeichnungen und Minimum/Maximum folgen der Widget-Textfarbe und nicht nur dem Design, also 2 Tipps pro Browser — bei dunklem Design waren sie unlesbar. Bogen, Thermometer, Kompass und Ringe haben eine Einheitsfarbe, Bogen und Farbinstrument",
@@ -80,19 +93,6 @@
         "pl": "Przepisane za pomocą TypeScript",
         "uk": "Написання з TypeScript",
         "zh-cn": "用类型脚本重写"
-      },
-      "1.1.1": {
-        "en": "Allowed to define digits after comma for the color gauge",
-        "de": "Erlaubt, die Ziffern nach dem Komma für den Farbmesser zu definieren",
-        "ru": "Позволяет определить цифры после запятой для цветовой манометрии",
-        "pt": "Permite definir dígitos após vírgula para o medidor de cor",
-        "nl": "Toegestaan om cijfers na komma voor de kleurmeter te definiëren",
-        "fr": "Permet de définir les chiffres après virgule pour la jauge de couleur",
-        "it": "Consentito di definire cifre dopo virgola per l'indicatore di colore",
-        "es": "Permitido definir dígitos después de coma para el medidor de color",
-        "pl": "Dozwolone zdefiniowanie cyfr po przecinku dla skrajni kolorów",
-        "uk": "Дозволено визначити цифри після коми для колірного манометра",
-        "zh-cn": "允许在逗号后定义颜色表的位数"
       }
     },
     "title": "Gauges for vis-2",
