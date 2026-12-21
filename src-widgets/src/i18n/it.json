@@ -72,6 +72,8 @@
     "display_mode": "Visualizzazione",
     "display_mode_tooltip": "Barra: una barra piena. Puntatore: i livelli sono mostrati su tutta la scala e un triangolo indica il valore",
     "display_pointer": "Puntatore",
+    "factor": "Fattore",
+    "factor_tooltip": "Il valore dell'oggetto viene moltiplicato per questo fattore prima di essere mostrato, ad es. -1 per invertire il segno. Vuoto = 1.",
     "fill": "Riempimento",
     "font_family": "Carattere",
     "font_size": "Dimensione del carattere",

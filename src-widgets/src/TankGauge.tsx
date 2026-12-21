@@ -21,6 +21,7 @@ interface TankGaugeRxData {
     max?: number;
     unit?: string;
     digitsAfterComma?: number;
+    factor?: number;
     shape?: Shape;
     tankColor?: string;
     waveAnimation?: boolean;

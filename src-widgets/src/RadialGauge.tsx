@@ -27,6 +27,7 @@ interface RadialGaugeRxData {
     max?: number;
     unit?: string;
     digitsAfterComma?: number;
+    factor?: number;
     angle?: number;
     rotate?: number;
     majorTicks?: number;

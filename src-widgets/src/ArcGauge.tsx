@@ -19,6 +19,7 @@ interface ArcGaugeRxData {
     max?: number;
     unit?: string;
     digitsAfterComma?: number;
+    factor?: number;
     angle?: number;
     rotate?: number;
     arcWidth?: number;

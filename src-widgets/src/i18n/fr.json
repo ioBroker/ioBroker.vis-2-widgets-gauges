@@ -72,6 +72,8 @@
     "display_mode": "Affichage",
     "display_mode_tooltip": "Barre : une barre remplie. Pointeur : les niveaux sont affichés sur toute l’échelle et un triangle indique la valeur",
     "display_pointer": "Pointeur",
+    "factor": "Facteur",
+    "factor_tooltip": "La valeur de l'objet est multipliée par ce facteur avant d'être affichée, p. ex. -1 pour inverser le signe. Vide = 1.",
     "fill": "Remplissage",
     "font_family": "Police",
     "font_size": "Taille de police",

@@ -60,7 +60,16 @@ export default class Generic<
         if (!oidText.includes('.')) {
             return { value: null, text: oidText };
         }
-        return this.stateToGaugeValue(this.state.values[`${oidText}.val`]);
+        return this.applyFactor(this.stateToGaugeValue(this.state.values[`${oidText}.val`]));
+    }
+
+    /** Multiplies a numeric value with the `factor` of the value settings; an empty factor leaves it as it is */
+    applyFactor(value: GaugeValue): GaugeValue {
+        const factor = toNumber(this.state.rxData.factor);
+        if (value.value === null || factor === null) {
+            return value;
+        }
+        return { value: value.value * factor, text: null };
     }
 
     /** A state value as gauge value: numbers (also as text) and booleans are numbers, everything else is text */
@@ -247,7 +256,7 @@ export default class Generic<
         };
     }
 
-    /** Minimum, maximum, unit and digits */
+    /** Minimum, maximum, unit, digits and factor */
     static valueGroup(
         defaults: { min?: number; max?: number; unit?: string; digits?: number } = {},
     ): RxWidgetInfoGroup {
@@ -268,6 +277,7 @@ export default class Generic<
                     step: 1,
                     ...(defaults.digits !== undefined ? { default: defaults.digits } : {}),
                 },
+                { name: 'factor', type: 'number', label: 'factor', tooltip: 'factor_tooltip' },
             ] as Field[],
         };
     }

@@ -19,6 +19,7 @@ interface LinearGaugeRxData {
     max?: number;
     unit?: string;
     digitsAfterComma?: number;
+    factor?: number;
     orientation?: 'horizontal' | 'vertical';
     displayMode?: 'bar' | 'pointer';
     barSize?: number;
