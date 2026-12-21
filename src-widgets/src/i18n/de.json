@@ -72,6 +72,8 @@
     "display_mode": "Darstellung",
     "display_mode_tooltip": "Balken: ein gefüllter Balken. Zeiger: die Stufen sind auf der ganzen Skala zu sehen und ein Dreieck zeigt auf den Wert",
     "display_pointer": "Zeiger",
+    "factor": "Faktor",
+    "factor_tooltip": "Der Wert des Objekts wird vor der Anzeige mit diesem Faktor multipliziert, z. B. -1, um das Vorzeichen umzukehren. Leer = 1.",
     "fill": "Füllung",
     "font_family": "Schriftart",
     "font_size": "Schriftgröße",

@@ -72,6 +72,8 @@
     "display_mode": "显示方式",
     "display_mode_tooltip": "条形：填充的条。指针：整个刻度上显示各级别，三角形指向当前值",
     "display_pointer": "指针",
+    "factor": "系数",
+    "factor_tooltip": "对象的值在显示前乘以此系数，例如 -1 用于反转符号。留空 = 1。",
     "fill": "填充",
     "font_family": "字体",
     "font_size": "字号",

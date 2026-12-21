@@ -20,6 +20,7 @@ interface ThermometerGaugeRxData {
     max?: number;
     unit?: string;
     digitsAfterComma?: number;
+    factor?: number;
     colorMode?: ColorMode;
     valueColor?: string;
     levelsCount?: number;

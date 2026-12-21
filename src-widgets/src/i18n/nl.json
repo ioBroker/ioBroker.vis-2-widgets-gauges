@@ -72,6 +72,8 @@
     "display_mode": "Weergave",
     "display_mode_tooltip": "Balk: een gevulde balk. Wijzer: de niveaus staan op de hele schaal en een driehoek wijst naar de waarde",
     "display_pointer": "Wijzer",
+    "factor": "Factor",
+    "factor_tooltip": "De waarde van het object wordt vóór weergave met deze factor vermenigvuldigd, bijv. -1 om het teken om te keren. Leeg = 1.",
     "fill": "Vulling",
     "font_family": "Lettertype",
     "font_size": "Lettergrootte",

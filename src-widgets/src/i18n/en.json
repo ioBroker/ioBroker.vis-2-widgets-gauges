@@ -72,6 +72,8 @@
     "display_mode": "Display",
     "display_mode_tooltip": "Bar: a filled bar. Pointer: the levels are shown on the whole scale and a triangle points at the value",
     "display_pointer": "Pointer",
+    "factor": "Factor",
+    "factor_tooltip": "The value of the object is multiplied by this factor before it is shown, e.g. -1 to invert the sign. Empty = 1.",
     "fill": "Fill",
     "font_family": "Font family",
     "font_size": "Font size",

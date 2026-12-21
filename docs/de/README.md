@@ -65,6 +65,7 @@ alle Attributnamen sind gleich geblieben, bestehende Projekte behalten ihre Eins
 | Minimalwert / Maximalwert | `min` / `max` | 0 / 100 | Bereich der Skala. Werte außerhalb bleiben am Ende stehen. |
 | Einheit | `unit` | | Wird hinter dem Wert angezeigt. |
 | Nachkommastellen | `digitsAfterComma` | | Leer: so viele wie nötig, höchstens zwei. Die Beschriftung einer Skala zeigt nicht mehr. Das Dezimaltrennzeichen folgt den Systemeinstellungen von ioBroker. |
+| Faktor | `factor` | | Rundinstrument, Bogen, lineare Anzeige, Thermometer und Tank: Der Wert des Objekts wird vor der Anzeige damit multipliziert, z. B. `-1`, um das Vorzeichen umzukehren. Leer: 1. |
 
 Die Textfarbe aus dem Stil eines Widgets (`color`) wird für den Wert verwendet, wenn das Widget keine eigene Textfarbe
 hat.

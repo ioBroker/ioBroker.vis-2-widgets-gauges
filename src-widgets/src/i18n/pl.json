@@ -72,6 +72,8 @@
     "display_mode": "Wyświetlanie",
     "display_mode_tooltip": "Pasek: wypełniony pasek. Wskaźnik: poziomy są widoczne na całej skali, a trójkąt wskazuje wartość",
     "display_pointer": "Wskaźnik",
+    "factor": "Mnożnik",
+    "factor_tooltip": "Wartość obiektu jest mnożona przez ten mnożnik przed wyświetleniem, np. -1, aby odwrócić znak. Puste = 1.",
     "fill": "Wypełnienie",
     "font_family": "Czcionka",
     "font_size": "Rozmiar czcionki",
